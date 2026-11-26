@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Check, Users, Smartphone, CalendarCheck, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import ContentTentangKami from "../../assets/Content_TentangKami.webp";
 import { resolveAboutImage, resolvePartnerLogos } from "../../lib/media";
 function Partners({ siteSettings }: { siteSettings: any }) {
@@ -98,7 +99,7 @@ function TentangKamiMain({ siteSettings }: { siteSettings: any }) {
               {checklist.map((item: any, idx: number) => (
                 <div key={idx} className="flex items-start gap-4">
                   <div className="w-6 h-6 rounded-full bg-[#0CAD31] flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <i className="fa-solid fa-check text-xs"></i>
+                    <Check className="text-white" size={14} />
                   </div>
                   <div>
                     <h5 className="text-[14px] font-bold text-black mb-1">{item.title}</h5>
@@ -159,7 +160,7 @@ function Stats({ siteSettings }: { siteSettings: any }) {
 
           <div className="ml-4 lg:ml-[71px] xl:ml-0 snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 shrink-0 w-[280px] md:w-[320px] xl:w-full max-w-[299px] h-[120px] md:h-[160px] bg-white rounded-xl shadow-lg flex items-center p-4 md:p-6 gap-4 md:gap-6">
             <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 flex items-center justify-center">
-              <i className="fa-solid fa-users text-[#0CAD31] text-[30px] md:text-[40px]"></i>
+              <Users className="text-[#0CAD31] w-[30px] h-[30px] md:w-[40px] md:h-[40px]" />
             </div>
             <div>
               <div className="text-[24px] md:text-[32px] font-bold text-black leading-tight">{siteSettings?.about_mitra_aktif || "120+"}</div>
@@ -170,7 +171,7 @@ function Stats({ siteSettings }: { siteSettings: any }) {
 
           <div className="snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 shrink-0 w-[280px] md:w-[320px] xl:w-full max-w-[299px] h-[120px] md:h-[160px] bg-white rounded-xl shadow-lg flex items-center p-4 md:p-6 gap-4 md:gap-6">
             <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 flex items-center justify-center">
-              <i className="fa-solid fa-mobile-screen text-[#0CAD31] text-[30px] md:text-[40px]"></i>
+              <Smartphone className="text-[#0CAD31] w-[30px] h-[30px] md:w-[40px] md:h-[40px]" />
             </div>
             <div>
               <div className="text-[24px] md:text-[32px] font-bold text-black leading-tight">{siteSettings?.about_pengguna_aktif || "1.000+"}</div>
@@ -181,7 +182,7 @@ function Stats({ siteSettings }: { siteSettings: any }) {
 
           <div className="snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 shrink-0 w-[280px] md:w-[320px] xl:w-full max-w-[299px] h-[120px] md:h-[160px] bg-white rounded-xl shadow-lg flex items-center p-4 md:p-6 gap-4 md:gap-6">
             <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 flex items-center justify-center">
-              <i className="fa-regular fa-calendar-check text-[#0CAD31] text-[30px] md:text-[40px]"></i>
+              <CalendarCheck className="text-[#0CAD31] w-[30px] h-[30px] md:w-[40px] md:h-[40px]" />
             </div>
             <div>
               <div className="text-[24px] md:text-[32px] font-bold text-black leading-tight">{siteSettings?.about_lama_kemitraan || "1 Tahun"}</div>
@@ -192,7 +193,7 @@ function Stats({ siteSettings }: { siteSettings: any }) {
 
           <div className="mr-4 lg:mr-[71px] xl:mr-0 snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 shrink-0 w-[280px] md:w-[320px] xl:w-full max-w-[299px] h-[120px] md:h-[160px] bg-white rounded-xl shadow-lg flex items-center p-4 md:p-6 gap-4 md:gap-6">
             <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 flex items-center justify-center">
-              <i className="fa-regular fa-star text-[#0CAD31] text-[30px] md:text-[40px]"></i>
+              <Star className="text-[#0CAD31] w-[30px] h-[30px] md:w-[40px] md:h-[40px]" />
             </div>
             <div>
               <div className="text-[24px] md:text-[32px] font-bold text-black leading-tight">{siteSettings?.about_rating || "4.9/5"}</div>
@@ -210,14 +211,14 @@ function Stats({ siteSettings }: { siteSettings: any }) {
             disabled={isAtStart}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtStart ? 'bg-[#0CAD31]/50 cursor-not-allowed' : 'bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer'}`}
           >
-            <i className="fa-solid fa-chevron-left"></i>
+            <ChevronLeft size={16} />
           </button>
           <button
             onClick={scrollRightBtn}
             disabled={isAtEnd}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtEnd ? 'bg-[#0CAD31]/50 cursor-not-allowed' : 'bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer'}`}
           >
-            <i className="fa-solid fa-chevron-right"></i>
+            <ChevronRight size={16} />
           </button>
         </div>
 

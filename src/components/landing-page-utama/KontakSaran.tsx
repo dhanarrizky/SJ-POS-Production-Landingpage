@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react"
+import { Send, Headphones } from "lucide-react"
 import { pb } from "../../lib/pocketbase"
 import type { SiteSettings } from "../../types/cms"
 
@@ -158,7 +159,7 @@ export default function KontakSaran({ siteSettings: propSettings }: KontakSaranP
                   className="w-[219px] h-[46px] bg-[#0CAD31] hover:bg-[#09992b] text-white font-bold text-[16px] rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-[#0CAD31]/30 hover:-translate-y-1 hover:shadow-[#0CAD31]/50 active:scale-95 active:translate-y-0 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? "Mengirimkan..." : "Kirim Masukan"}
-                  <i className="fa-solid fa-paper-plane text-sm"></i>
+                  <Send size={16} />
                 </button>
               </div>
             </form>
@@ -179,8 +180,8 @@ export default function KontakSaran({ siteSettings: propSettings }: KontakSaranP
             {/* Info Card */}
             <div className="border border-[#0CAD31] rounded-[10px] py-[20px] px-4 md:px-[30px] flex items-center gap-4 md:gap-6 bg-[#F5FFF6] w-full max-w-[550px] shadow-sm">
               {/* Icon */}
-              <div className="text-[#0CAD31] text-[40px] flex-shrink-0">
-                <i className="fa-solid fa-headset"></i>
+              <div className="text-[#0CAD31] flex-shrink-0">
+                <Headphones size={40} />
               </div>
 
               {/* Garis Lurus (Divider) */}

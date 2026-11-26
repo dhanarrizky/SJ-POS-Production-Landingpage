@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { pb } from "../../lib/pocketbase";
 import { mediaUrl, pbFileUrl } from "../../lib/media";
 import type { SiteSettings } from "../../types/cms";
@@ -32,8 +33,8 @@ const Card = ({
     : "shrink-0 w-[280px] md:w-[320px] xl:w-[346px] h-[250px] xl:h-[232px]";
 
   return (
-    <Link to={href} state={stateProps} className={`relative rounded-[5px] overflow-hidden group cursor-pointer ${cardClass} flex-shrink-0 block snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 ${className}`}>
-      <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+    <Link to={href} state={stateProps} className={`relative rounded-[5px] overflow-hidden bg-[#012708] group cursor-pointer ${cardClass} flex-shrink-0 block snap-start scroll-ml-4 lg:scroll-ml-[71px] xl:scroll-ml-0 ${className}`}>
+      <img src={img} alt={title} onError={(e) => { e.currentTarget.style.display = "none" }} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
       
       <div className="absolute bottom-[15px] right-[15px] flex flex-col items-end text-right z-10">
@@ -243,14 +244,14 @@ export default function Blog({ siteSettings }: BlogProps) {
             disabled={isAtStart}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtStart ? 'bg-[#0CAD31]/50 cursor-not-allowed' : 'bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer'}`}
           >
-            <i className="fa-solid fa-chevron-left"></i>
+            <ChevronLeft size={16} />
           </button>
           <button 
             onClick={scrollRight} 
             disabled={isAtEnd}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtEnd ? 'bg-[#0CAD31]/50 cursor-not-allowed' : 'bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer'}`}
           >
-            <i className="fa-solid fa-chevron-right"></i>
+            <ChevronRight size={16} />
           </button>
         </div>
 

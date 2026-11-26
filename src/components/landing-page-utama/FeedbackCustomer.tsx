@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, User, Star } from "lucide-react";
 import { pb } from "../../lib/pocketbase";
 import { mediaUrl } from "../../lib/media";
 import type { SiteSettings, FeedbackCustomerItem } from "../../types/cms";
@@ -163,14 +164,14 @@ export default function FeedbackCustomer({ siteSettings: propSettings }: Feedbac
                   className="w-[81px] h-[72px] bg-[#F5FFF6] text-[#0CAD31] flex items-center justify-center hover:bg-white rounded-[10px] transition-all duration-300 shadow-lg shadow-[#0CAD31]/10 hover:-translate-y-1 hover:shadow-[#0CAD31]/30 active:scale-95 active:translate-y-0 cursor-pointer"
                   aria-label="Previous feedback"
                 >
-                  <i className="fa-solid fa-chevron-left text-xl"></i>
+                  <ChevronLeft size={24} />
                 </button>
                 <button 
                   onClick={handleNext}
                   className="w-[81px] h-[72px] bg-[#F5FFF6] text-[#0CAD31] flex items-center justify-center hover:bg-white rounded-[10px] transition-all duration-300 shadow-lg shadow-[#0CAD31]/10 hover:-translate-y-1 hover:shadow-[#0CAD31]/30 active:scale-95 active:translate-y-0 cursor-pointer"
                   aria-label="Next feedback"
                 >
-                  <i className="fa-solid fa-chevron-right text-xl"></i>
+                  <ChevronRight size={24} />
                 </button>
               </div>
             )}
@@ -194,7 +195,7 @@ export default function FeedbackCustomer({ siteSettings: propSettings }: Feedbac
                     />
                   ) : (
                     <div className="w-full h-full bg-[#0CAD31]/10 flex items-center justify-center text-[#0CAD31]">
-                      <i className="fa-solid fa-user text-[40px] sm:text-[46px]"></i>
+                      <User size={44} />
                     </div>
                   )}
                 </div>
@@ -205,12 +206,12 @@ export default function FeedbackCustomer({ siteSettings: propSettings }: Feedbac
                     const ratingCount = typeof currentFeedback.rating === "number" ? currentFeedback.rating : 5
                     const isFilled = i < ratingCount
                     return (
-                      <i
+                      <Star
                         key={i}
-                        className={`fa-solid fa-star text-[17px] sm:text-[18px] ${
-                          isFilled ? "text-[#FADB14]" : "text-gray-300"
-                        }`}
-                      ></i>
+                        size={18}
+                        fill={isFilled ? "#FADB14" : "none"}
+                        className={isFilled ? "text-[#FADB14]" : "text-gray-300"}
+                      />
                     )
                   })}
                 </div>
@@ -261,14 +262,14 @@ export default function FeedbackCustomer({ siteSettings: propSettings }: Feedbac
                 className="w-[81px] h-[72px] bg-[#F5FFF6] text-[#0CAD31] flex items-center justify-center hover:bg-white rounded-[10px] transition-all duration-300 shadow-lg shadow-[#0CAD31]/10 hover:-translate-y-1 hover:shadow-[#0CAD31]/30 active:scale-95 active:translate-y-0 cursor-pointer"
                 aria-label="Previous feedback"
               >
-                <i className="fa-solid fa-chevron-left text-xl"></i>
+                <ChevronLeft size={24} />
               </button>
               <button 
                 onClick={handleNext}
                 className="w-[81px] h-[72px] bg-[#F5FFF6] text-[#0CAD31] flex items-center justify-center hover:bg-white rounded-[10px] transition-all duration-300 shadow-lg shadow-[#0CAD31]/10 hover:-translate-y-1 hover:shadow-[#0CAD31]/30 active:scale-95 active:translate-y-0 cursor-pointer"
                 aria-label="Next feedback"
               >
-                <i className="fa-solid fa-chevron-right text-xl"></i>
+                <ChevronRight size={24} />
               </button>
             </div>
           )}

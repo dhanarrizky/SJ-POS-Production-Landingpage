@@ -39,7 +39,7 @@ export interface SiteSettings {
   social_instagram?: string
   social_whatsapp?: string
   social_youtube?: string
-  social_links?: { platform: string; url: string }[]
+  social_links?: { platform: string; url: string; hide?: boolean }[]
   brands?: string[]
   partner_logos?: string[] // Used for multi-file upload
   partner_logos_path?: string // Relative SeaweedFS path (fallback if no uploaded files)
@@ -132,6 +132,8 @@ export interface SiteSettings {
   nav_faq_hide?: boolean
   nav_blog_text?: string
   nav_blog_hide?: boolean
+  nav_dokumentasi_text?: string
+  nav_dokumentasi_hide?: boolean
   nav_coba_gratis_text?: string
   nav_coba_gratis_hide?: boolean
   

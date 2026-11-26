@@ -1,4 +1,5 @@
 import React from "react"
+import { Trash2, Plus } from "lucide-react"
 import type { SiteSettings } from "../../../types/cms"
 
 interface HeaderCMSContentProps {
@@ -78,7 +79,7 @@ export default function HeaderCMSContent({ settings, setSettings }: HeaderCMSCon
                   className="bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-500 border border-white/10 hover:border-rose-500/50 px-4 rounded-xl transition-all flex items-center justify-center"
                   title="Hapus poin"
                 >
-                  <i className="fa-solid fa-trash"></i>
+                  <Trash2 size={16} />
                 </button>
               </div>
             ))}
@@ -87,7 +88,7 @@ export default function HeaderCMSContent({ settings, setSettings }: HeaderCMSCon
             onClick={handleAddBenefit}
             className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl text-brand text-sm font-semibold transition-all flex items-center gap-2"
           >
-            <i className="fa-solid fa-plus"></i>
+            <Plus size={16} />
             Tambah Poin
           </button>
         </div>

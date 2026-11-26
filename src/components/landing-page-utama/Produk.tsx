@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
+import { UtensilsCrossed } from "lucide-react"
+import DynamicProductIcon from "../common/DynamicIcon"
 import ContentProdukOne from "../../assets/Content_Produk_One.webp"
 import ContentProdukTwo from "../../assets/Content_Produk_Two.webp"
 import { pb } from "../../lib/pocketbase"
@@ -136,7 +138,7 @@ export default function Produk({ siteSettings: propSettings }: ProdukProps) {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-4 mb-2">
                   <div className="w-12 h-12 rounded-lg bg-white shadow-md flex items-center justify-center text-[#0CAD31]">
-                    <i className="fa-solid fa-burger text-2xl"></i>
+                    <UtensilsCrossed size={24} className="text-[#0CAD31]" />
                   </div>
                   <h3 className="text-[32px] font-bold text-black">{fnbTitle}</h3>
                 </div>
@@ -177,8 +179,8 @@ export default function Produk({ siteSettings: propSettings }: ProdukProps) {
                   <div>
                     {/* Header: Icon & Badge */}
                     <div className="flex items-center justify-between gap-3 mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#E7F7E9] flex items-center justify-center text-[#0CAD31] text-[22px] shrink-0">
-                        <i className={`fa-solid ${item.icon || 'fa-box'}`}></i>
+                      <div className="w-12 h-12 rounded-xl bg-[#E7F7E9] flex items-center justify-center text-[#0CAD31] shrink-0">
+                        <DynamicProductIcon name={item.icon} size={22} className="text-[#0CAD31]" />
                       </div>
 
                       {item.badge && (

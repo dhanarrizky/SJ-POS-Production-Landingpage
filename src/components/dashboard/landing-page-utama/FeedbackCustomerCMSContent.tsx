@@ -1,4 +1,5 @@
 import React, { useRef } from "react"
+import { Star, User } from "lucide-react"
 import { mediaUrl } from "../../../lib/media"
 import type { SiteSettings, FeedbackCustomerItem } from "../../../types/cms"
 
@@ -250,7 +251,7 @@ export default function FeedbackCustomerCMSContent({
                       </span>
                       <div className="hidden sm:flex items-center gap-0.5 text-amber-400 text-xs ml-2">
                         {[...Array(item.rating ?? 5)].map((_, i) => (
-                          <i key={i} className="fa-solid fa-star text-[11px]"></i>
+                          <Star key={i} size={11} fill="currentColor" className="text-amber-400" />
                         ))}
                       </div>
                     </div>
@@ -345,11 +346,13 @@ export default function FeedbackCustomerCMSContent({
                               className="p-1 hover:scale-125 transition-transform cursor-pointer focus:outline-none"
                               title={`Pilih ${star} Bintang`}
                             >
-                              <i
-                                className={`fa-solid fa-star text-sm ${
+                              <Star
+                                size={14}
+                                fill={isFilled ? "currentColor" : "none"}
+                                className={
                                   isFilled ? "text-amber-400" : "text-slate-600 hover:text-slate-400"
-                                }`}
-                              ></i>
+                                }
+                              />
                             </button>
                           )
                         })}
@@ -398,7 +401,7 @@ export default function FeedbackCustomerCMSContent({
                               />
                             ) : (
                               <div className="w-full h-full bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                                <i className="fa-solid fa-user text-xl"></i>
+                                <User size={20} />
                               </div>
                             )}
                           </div>

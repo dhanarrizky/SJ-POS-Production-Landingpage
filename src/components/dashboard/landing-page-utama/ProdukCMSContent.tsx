@@ -1,5 +1,6 @@
 import React, { useRef, useMemo, useEffect, type ChangeEvent } from "react"
 import { Trash2, Image as ImageIcon, Plus, Save, Loader2, Sparkles, Layers, Eye, EyeOff, Link as LinkIcon } from "lucide-react"
+import DynamicProductIcon from "../../common/DynamicIcon"
 import type { SiteSettings, ProdukEkosistemItem } from "../../../types/cms"
 import { mediaUrl, pbFileUrl } from "../../../lib/media"
 
@@ -460,7 +461,7 @@ export default function ProdukCMSContent({
                                 : "bg-slate-800 text-slate-500 border-white/5"
                             }`}
                           >
-                            <i className={`fa-solid ${item.icon || "fa-box"}`}></i>
+                            <DynamicProductIcon name={item.icon || "box"} size={18} />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
@@ -538,18 +539,18 @@ export default function ProdukCMSContent({
                         {/* Icon FontAwesome */}
                         <div>
                           <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                            Icon FontAwesome (tanpa emoji)
+                            Icon Produk
                           </label>
                           <div className="relative flex items-center">
                             <div className="absolute left-3 text-white text-sm">
-                              <i className={`fa-solid ${item.icon || "fa-box"}`}></i>
+                              <DynamicProductIcon name={item.icon || "box"} size={16} />
                             </div>
                             <input
                               type="text"
                               className="w-full bg-slate-900 border border-white/10 rounded-xl pl-9 pr-3.5 py-2.5 text-white text-xs font-mono focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all"
                               value={item.icon || ""}
                               onChange={(e) => handleUpdateItem(idx, "icon", e.target.value)}
-                              placeholder="fa-shirt, fa-store, dll"
+                              placeholder="shirt, store, box, dll"
                             />
                           </div>
                           {/* Preset Icon Cepat */}
@@ -571,7 +572,7 @@ export default function ProdukCMSContent({
                                     : "bg-slate-900 text-slate-400 border-white/5 hover:text-white"
                                 }`}
                               >
-                                <i className={`fa-solid ${preset.icon} mr-1`}></i>
+                                <DynamicProductIcon name={preset.icon} size={12} className="inline-block mr-1" />
                                 {preset.label}
                               </button>
                             ))}

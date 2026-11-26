@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { QrCode, Banknote, Check, Store } from "lucide-react";
 
 // Catalog Data
 const catalog = [
@@ -127,10 +128,10 @@ export default function POSMockup() {
               <div className="pt-3 border-t border-gray-100 mt-auto bg-white">
                 <div className="flex gap-2 mb-2">
                   <button onClick={() => setPayMode("qris")} className={`flex-1 py-1.5 text-[9px] font-bold rounded flex items-center justify-center gap-1 transition-colors cursor-pointer ${payMode === "qris" ? "bg-[#0CAD31] text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
-                     <i className="fa-solid fa-qrcode"></i> QRIS
+                     <QrCode size={12} /> QRIS
                   </button>
                   <button onClick={() => setPayMode("cash")} className={`flex-1 py-1.5 text-[9px] font-bold rounded flex items-center justify-center gap-1 transition-colors cursor-pointer ${payMode === "cash" ? "bg-[#0CAD31] text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
-                     <i className="fa-solid fa-money-bill"></i> Tunai
+                     <Banknote size={12} /> Tunai
                   </button>
                 </div>
                 <button className="w-full py-2 bg-[#0CAD31] hover:bg-[#09992b] text-white font-bold rounded-lg text-xs flex justify-center items-center shadow-md shadow-[#0CAD31]/20 transition-all cursor-pointer">
@@ -149,14 +150,14 @@ export default function POSMockup() {
         </div>
         <h3 className="text-xl font-extrabold mb-1">6 Bulan</h3>
         <p className="text-[10px] text-[#0CAD31] flex items-center justify-between font-medium">
-          Tanpa kartu kredit <i className="fa-solid fa-check"></i>
+          Tanpa kartu kredit <Check size={12} />
         </p>
       </div>
 
       {/* Float Card Kanan: Pilih Produk */}
       <div className="hidden md:block absolute -right-4 sm:-right-8 bottom-12 bg-[#0F172A] text-white p-4 rounded-2xl shadow-xl w-[170px] z-30 border border-gray-800 pointer-events-none">
         <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-700/50">
-          <i className="fa-solid fa-store text-gray-400 text-sm"></i>
+          <Store className="text-gray-400" size={14} />
           <span className="text-[11px] font-bold">Pilih Produk Anda</span>
         </div>
         <ul className="flex flex-col gap-2.5 text-[10px] font-bold text-gray-300">

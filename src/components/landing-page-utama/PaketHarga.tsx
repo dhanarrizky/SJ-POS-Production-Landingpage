@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react"
 import { Link } from "react-router-dom"
+import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react"
 import { pb } from "../../lib/pocketbase"
 import type { SiteSettings, PricingPackageItem } from "../../types/cms"
 
@@ -586,7 +587,7 @@ export default function PaketHarga({ siteSettings: propSettings }: PaketHargaPro
                   {(pkg.features || []).map((feature, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <div className="flex items-center mt-[2px]">
-                        <i className={`fa-solid fa-circle-check text-[14px] ${pkg.isPopular ? "text-emerald-400" : "text-[#0CAD31]"}`}></i>
+                        <CheckCircle2 size={14} className={pkg.isPopular ? "text-emerald-400" : "text-[#0CAD31]"} />
                       </div>
                       <span className={`text-[12px] font-normal leading-tight ${pkg.isPopular ? "text-gray-200" : "text-black"}`}>
                         {feature}
@@ -607,7 +608,7 @@ export default function PaketHarga({ siteSettings: propSettings }: PaketHargaPro
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtStart ? "bg-[#0CAD31]/50 cursor-not-allowed" : "bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer"}`}
             aria-label="Scroll ke kiri"
           >
-            <i className="fa-solid fa-chevron-left"></i>
+            <ChevronLeft size={16} />
           </button>
           <button
             onClick={scrollRight}
@@ -615,7 +616,7 @@ export default function PaketHarga({ siteSettings: propSettings }: PaketHargaPro
             className={`w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-md active:scale-90 ${isAtEnd ? "bg-[#0CAD31]/50 cursor-not-allowed" : "bg-[#0CAD31] hover:bg-[#0a8c27] cursor-pointer"}`}
             aria-label="Scroll ke kanan"
           >
-            <i className="fa-solid fa-chevron-right"></i>
+            <ChevronRight size={16} />
           </button>
         </div>
 

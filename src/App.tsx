@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Routes, Route, useLocation } from "react-router-dom"
+import { RotateCw } from "lucide-react"
 import { pb } from "./lib/pocketbase"
 import {
   getDeviceType,
@@ -58,7 +59,7 @@ class AppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState>
         <div className="min-h-screen flex items-center justify-center bg-[#F5FFF6] text-black font-sans p-6">
           <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-xl border border-gray-100 text-center space-y-5">
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-[#0CAD31] flex items-center justify-center text-2xl font-bold">
-              <i className="fa-solid fa-rotate text-emerald-600"></i>
+              <RotateCw className="text-emerald-600" size={26} />
             </div>
             <h2 className="text-xl font-bold text-gray-900">Memperbarui Halaman</h2>
             <p className="text-sm text-gray-600 leading-relaxed">

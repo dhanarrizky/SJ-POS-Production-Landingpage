@@ -22,6 +22,15 @@ export default function FiturCMSContent(props: SectionProps) {
             <TextField label="Teks Tombol" value={c.btn_label} onChange={(v) => set({ btn_label: v })} />
             <TextField label="Link Tombol" value={c.btn_link} onChange={(v) => set({ btn_link: v })} placeholder="/fitur" />
           </div>
+          <label className="flex items-center gap-2 cursor-pointer mt-4">
+            <input
+              type="checkbox"
+              checked={c.btn_hide || false}
+              onChange={(e) => set({ btn_hide: e.target.checked })}
+              className="w-5 h-5 rounded bg-slate-900 border-slate-600 text-emerald-500 cursor-pointer"
+            />
+            <span className="text-sm font-medium text-slate-300">Sembunyikan tombol (menuju /fitur)</span>
+          </label>
         </Card>
       </div>
     </div>

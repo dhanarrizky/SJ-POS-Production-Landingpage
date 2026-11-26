@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { renderSocialIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon, TwitterXIcon } from "../common/SocialIcons";
 import logoUrl from "../../assets/logo.png";
 import { pb } from "../../lib/pocketbase";
 import { resolveSiteLogo } from "../../lib/media";
@@ -27,6 +29,7 @@ export default function Navbar() {
   const navCaraMulaiText = siteSettings?.nav_cara_mulai_text || "Cara Mulai";
   const navFaqText = siteSettings?.nav_faq_text || "FAQ";
   const navBlogText = siteSettings?.nav_blog_text || "Blog";
+  const navDokumentasiText = siteSettings?.nav_dokumentasi_text || "Dokumentasi";
   const navCobaGratisText = siteSettings?.nav_coba_gratis_text || "[Coba Gratis]";
 
   return (
@@ -58,9 +61,9 @@ export default function Navbar() {
                 
                 if (parsedSocial && Array.isArray(parsedSocial)) {
                   if (parsedSocial.length === 0) return null;
-                  return parsedSocial.map((social, idx) => (
+                  return parsedSocial.filter((social) => !social.hide).map((social, idx) => (
                     <a key={idx} href={social.url} target="_blank" rel="noopener noreferrer" className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:text-[#0CAD31] hover:border-[#0CAD31] transition-colors">
-                      <i className={`fa-brands fa-${social.platform} text-sm`}></i>
+                      {renderSocialIcon(social.platform, 15)}
                     </a>
                   ));
                 }
@@ -69,22 +72,22 @@ export default function Navbar() {
                   <>
                     {siteSettings?.social_instagram && (
                       <a href={siteSettings.social_instagram} target="_blank" rel="noopener noreferrer" className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:text-[#0CAD31] hover:border-[#0CAD31] transition-colors">
-                        <i className="fa-brands fa-instagram text-sm"></i>
+                        <InstagramIcon size={15} />
                       </a>
                     )}
                     {siteSettings?.social_whatsapp && (
                       <a href={siteSettings.social_whatsapp} target="_blank" rel="noopener noreferrer" className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:text-[#0CAD31] hover:border-[#0CAD31] transition-colors">
-                        <i className="fa-brands fa-whatsapp text-sm"></i>
+                        <WhatsAppIcon size={15} />
                       </a>
                     )}
                     {siteSettings?.social_youtube && (
                       <a href={siteSettings.social_youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:text-[#0CAD31] hover:border-[#0CAD31] transition-colors">
-                        <i className="fa-brands fa-youtube text-sm"></i>
+                        <YouTubeIcon size={15} />
                       </a>
                     )}
                     {siteSettings?.social_twitter && (
                       <a href={siteSettings.social_twitter} target="_blank" rel="noopener noreferrer" className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:text-[#0CAD31] hover:border-[#0CAD31] transition-colors">
-                        <i className="fa-brands fa-twitter text-sm"></i>
+                        <TwitterXIcon size={15} />
                       </a>
                     )}
                   </>
@@ -115,6 +118,7 @@ export default function Navbar() {
             {!siteSettings?.nav_cara_mulai_hide && <li><Link to="/#caramulai" className="hover:text-[#0CAD31] transition-colors">{navCaraMulaiText}</Link></li>}
             {!siteSettings?.nav_faq_hide && <li><Link to="/#faq" className="hover:text-[#0CAD31] transition-colors">{navFaqText}</Link></li>}
             {!siteSettings?.nav_blog_hide && <li><Link to="/#blog" className="hover:text-[#0CAD31] transition-colors">{navBlogText}</Link></li>}
+            {!siteSettings?.nav_dokumentasi_hide && <li><Link to="/fitur" className="hover:text-[#0CAD31] transition-colors">{navDokumentasiText}</Link></li>}
             {!siteSettings?.nav_coba_gratis_hide && <li><Link to="/#harga" className="text-[#0CAD31] hover:text-green-700 transition-colors">{navCobaGratisText}</Link></li>}
           </ul>
 
@@ -131,7 +135,7 @@ export default function Navbar() {
             className="md:hidden flex items-center justify-center text-black hover:text-[#0CAD31] transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            <i className={`fa-solid ${isMobileMenuOpen ? 'fa-xmark' : 'fa-bars'} text-2xl`}></i>
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
@@ -146,6 +150,7 @@ export default function Navbar() {
             {!siteSettings?.nav_cara_mulai_hide && <li><Link to="/#caramulai" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-[#0CAD31] transition-colors">{navCaraMulaiText}</Link></li>}
             {!siteSettings?.nav_faq_hide && <li><Link to="/#faq" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-[#0CAD31] transition-colors">{navFaqText}</Link></li>}
             {!siteSettings?.nav_blog_hide && <li><Link to="/#blog" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-[#0CAD31] transition-colors">{navBlogText}</Link></li>}
+            {!siteSettings?.nav_dokumentasi_hide && <li><Link to="/fitur" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-[#0CAD31] transition-colors">{navDokumentasiText}</Link></li>}
             {!siteSettings?.nav_coba_gratis_hide && <li><Link to="/#harga" onClick={() => setIsMobileMenuOpen(false)} className="block text-[#0CAD31] hover:text-green-700 transition-colors">{navCobaGratisText}</Link></li>}
           </ul>
           <div className="flex flex-col gap-3 px-4 py-6 border-t border-gray-200">

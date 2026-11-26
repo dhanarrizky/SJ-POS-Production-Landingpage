@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
+import { Zap, CheckCircle2 } from "lucide-react"
 import POSMockup from "./POSMockup"
 import { pb } from "../../lib/pocketbase"
 import type { SiteSettings } from "../../types/cms"
@@ -52,13 +53,13 @@ export default function Header({ siteSettings: propSettings }: HeaderProps = {})
               {subtitle}
             </p>
             <Link to="/bandingkan-paket" className="bg-[#0CAD31] hover:bg-[#09992b] text-white font-bold px-8 py-3.5 rounded-full transition-all duration-300 flex items-center gap-3 text-[16px] mb-8 shadow-lg shadow-[#0CAD31]/30 hover:-translate-y-1 hover:shadow-[#0CAD31]/50 active:scale-95 active:translate-y-0 cursor-pointer">
-              <i className="fa-solid fa-bolt text-xl"></i>
+              <Zap size={20} fill="currentColor" />
               Mulai Sekarang
             </Link>
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start mx-auto lg:mx-0 gap-4 sm:gap-8 text-[12px] font-normal text-gray-700">
               {benefits.map((benefit, idx) => (
                 <div key={idx} className="flex items-center gap-2">
-                  <i className="fa-solid fa-circle-check text-[#0CAD31] text-lg"></i>
+                  <CheckCircle2 className="text-[#0CAD31]" size={18} />
                   {benefit}
                 </div>
               ))}

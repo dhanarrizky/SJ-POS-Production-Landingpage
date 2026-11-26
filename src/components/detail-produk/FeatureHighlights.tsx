@@ -200,7 +200,7 @@ export default function FeatureHighlights({
           </div>
         </div>
 
-        <Link
+        {!c.btn_hide && <Link
           to={c.btn_link || "/fitur"}
           className="group btn-shimmer shadow-emerald inline-flex items-center justify-center gap-2 rounded-[20px] px-8 sm:px-[82px] py-2.5 font-poppins text-base font-semibold text-white text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
@@ -209,7 +209,7 @@ export default function FeatureHighlights({
             size={18}
             className="shrink-0 transition-transform group-hover:translate-x-1"
           />
-        </Link>
+        </Link>}
       </div>
     </section>
   )

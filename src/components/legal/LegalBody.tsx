@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { ChevronDown } from "lucide-react"
 import type { LegalPage } from "../../types/cms"
 import { htmlToText, sanitizeHtml } from "../../lib/sanitize"
 import { LEGAL_DOCS, legalItemPath, type LegalDoc } from "./fallbackLegal"
@@ -54,12 +55,13 @@ export default function LegalBody({ doc, pages, active }: LegalBodyProps) {
                 {active?.name ?? doc.group}
               </span>
             </span>
-            <i
-              className={`fa-solid fa-chevron-down text-[12px] shrink-0 transition-transform ${
+            <ChevronDown
+              size={14}
+              className={`shrink-0 transition-transform ${
                 tocOpen ? "rotate-180" : ""
               }`}
               aria-hidden="true"
-            ></i>
+            />
           </button>
           {tocOpen && (
             <ul

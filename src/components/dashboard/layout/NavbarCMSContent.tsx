@@ -28,7 +28,7 @@ export default function NavbarCMSContent({ activeMenu, settings, setSettings }: 
     })
   }
 
-  const handleUpdateSocial = (index: number, field: "platform" | "url", value: string) => {
+  const handleUpdateSocial = (index: number, field: "platform" | "url" | "hide", value: string | boolean) => {
     const newLinks = [...(settings.social_links || [])]
     newLinks[index] = { ...newLinks[index], [field]: value }
     setSettings(prev => prev ? { ...prev, social_links: newLinks } : prev)
@@ -55,6 +55,7 @@ export default function NavbarCMSContent({ activeMenu, settings, setSettings }: 
               { key: "nav_cara_mulai_text", hideKey: "nav_cara_mulai_hide", defaultText: "Cara Mulai" },
               { key: "nav_faq_text", hideKey: "nav_faq_hide", defaultText: "FAQ" },
               { key: "nav_blog_text", hideKey: "nav_blog_hide", defaultText: "Blog" },
+              { key: "nav_dokumentasi_text", hideKey: "nav_dokumentasi_hide", defaultText: "Dokumentasi" },
               { key: "nav_coba_gratis_text", hideKey: "nav_coba_gratis_hide", defaultText: "[Coba Gratis]" },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-4 bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 hover:border-slate-600 transition-colors">
@@ -134,8 +135,17 @@ export default function NavbarCMSContent({ activeMenu, settings, setSettings }: 
                       className="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
                     />
                   </div>
-                  <div className="pt-5 flex items-center">
-                    <button 
+                  <div className="pt-5 flex items-center gap-2">
+                    <label className="flex items-center gap-2 cursor-pointer group/hide">
+                      <input
+                        type="checkbox"
+                        checked={social.hide || false}
+                        onChange={(e) => handleUpdateSocial(index, "hide", e.target.checked)}
+                        className="w-5 h-5 rounded bg-slate-900 border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-slate-800 cursor-pointer"
+                      />
+                      <span className="text-sm font-medium text-slate-400 group-hover/hide:text-white transition-colors">Sembunyikan</span>
+                    </label>
+                    <button
                       onClick={() => handleRemoveSocial(index)}
                       className="p-2 text-slate-500 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
                       title="Hapus"

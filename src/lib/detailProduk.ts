@@ -18,6 +18,7 @@ export interface DpFitur {
   title: string
   btn_label: string
   btn_link: string
+  btn_hide?: boolean
 }
 
 export interface DpDapur {
@@ -62,6 +63,7 @@ export const DP_DEFAULTS: DpSections = {
     title: "Fitur Spesifikasi Bisnis Restoran, Kafe, dan Food Court",
     btn_label: "Lihat Semua Fitur",
     btn_link: "/fitur",
+    btn_hide: false,
   },
   dp_dapur: {
     badge: "Fasilitas Dapur Modern",

@@ -1,10 +1,12 @@
+import { Layers, Check, Minus, MoreHorizontal } from "lucide-react"
+
 export default function ComingSoonTable() {
   return (
     <>
       {/* Coming Soon Section */}
       <div className="flex flex-col items-center justify-center text-center mt-[40px] mb-[60px]">
         <div className="w-[80px] h-[80px] bg-[#0CAD31]/10 rounded-full flex items-center justify-center mb-6 shadow-[0_4px_20px_rgba(12,173,49,0.15)]">
-          <i className="fa-solid fa-layer-group text-[#0CAD31] text-[36px]"></i>
+          <Layers className="text-[#0CAD31]" size={36} />
         </div>
         <h2 className="text-[32px] md:text-[40px] font-bold text-black leading-tight mb-4">
           Produk dan Paket<br />
@@ -36,45 +38,45 @@ export default function ComingSoonTable() {
             <tbody className="text-sm">
               <tr className="border-b border-gray-100">
                 <td className="p-5 font-semibold text-black">Unlimited Transaksi</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
               </tr>
               <tr className="border-b border-gray-100 bg-[#F9F9F9]">
                 <td className="p-5 font-semibold text-black">Unlimited Produk & Meja</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="p-5 font-semibold text-black">Manajemen Resep & Stok</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
               </tr>
               <tr className="border-b border-gray-100 bg-[#F9F9F9]">
                 <td className="p-5 font-semibold text-black">Analisis Laba Rugi (Profit)</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
               </tr>
               <tr className="border-b border-gray-100">
                 <td className="p-5 font-semibold text-black">Multi Outlet & API</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-minus text-gray-300"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-check text-[#0CAD31]"></i></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Minus className="text-gray-300 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><Check className="text-[#0CAD31] inline-block" size={18} /></td>
               </tr>
               <tr className="bg-[#F9F9F9]">
                 <td className="p-5 font-semibold text-black">Dll...</td>
-                <td className="p-5 text-center"><i className="fa-solid fa-ellipsis text-gray-400"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-ellipsis text-gray-400"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-ellipsis text-gray-400"></i></td>
-                <td className="p-5 text-center"><i className="fa-solid fa-ellipsis text-gray-400"></i></td>
+                <td className="p-5 text-center"><MoreHorizontal className="text-gray-400 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><MoreHorizontal className="text-gray-400 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><MoreHorizontal className="text-gray-400 inline-block" size={18} /></td>
+                <td className="p-5 text-center"><MoreHorizontal className="text-gray-400 inline-block" size={18} /></td>
               </tr>
             </tbody>
           </table>

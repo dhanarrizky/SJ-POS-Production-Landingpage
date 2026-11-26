@@ -12,13 +12,14 @@ export default function ProductHero({
   const c = dpSection(settings, "dp_hero")
   const heroBgImg = dpImage(settings, "dp_hero_image")
   return (
-    <section className="relative overflow-hidden w-full min-h-[520px] sm:min-h-[560px] lg:aspect-[1440/616] lg:h-auto lg:min-h-[520px]">
+    <section className="relative overflow-hidden bg-[#012708] w-full min-h-[520px] sm:min-h-[560px] lg:aspect-[1440/616] lg:h-auto lg:min-h-[520px]">
       <LazyImage
         priority
         src={heroBgImg}
         alt="Operasional kasir POS di restoran & kafe"
         className="absolute inset-0 w-full h-full object-cover"
       />
+      <div className="absolute inset-0 bg-[#012708]/50" />
 
       <div className="absolute inset-0 z-10 flex items-center py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-[71px] w-full">

@@ -1,5 +1,5 @@
 import React, { useRef } from "react"
-import { Plus, Trash2, ArrowUp, ArrowDown } from "lucide-react"
+import { Plus, Trash2, ArrowUp, ArrowDown, User } from "lucide-react"
 import type { SiteSettings, TeamMemberItem, TeamStatItem } from "../../../types/cms"
 import dhanarImage from "../../../assets/team/Dhanar rizki.webp"
 import rianImage from "../../../assets/team/Rian alfatian.webp"
@@ -442,7 +442,7 @@ export default function MyTimCMSContent({
                               />
                             ) : (
                               <div className="w-full h-full bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                                <i className="fa-solid fa-user text-xl"></i>
+                                <User size={20} />
                               </div>
                             )}
                           </div>

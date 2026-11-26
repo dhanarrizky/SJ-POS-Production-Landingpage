@@ -86,7 +86,7 @@ export default function HeaderBerita({ posts: propPosts }: HeaderBeritaProps) {
       <Link
         to={`/berita/${featured.slug || featured.id}`}
         state={location.state}
-        className="w-full xl:w-[60%] shrink-0 group relative rounded-[10px] overflow-hidden cursor-pointer shadow-lg block h-[400px] xl:h-[438px]"
+        className="w-full xl:w-[60%] shrink-0 group relative rounded-[10px] overflow-hidden cursor-pointer shadow-lg block h-[400px] xl:h-[438px] bg-[#012708]"
       >
         <img
           src={resolveImage(
@@ -94,6 +94,7 @@ export default function HeaderBerita({ posts: propPosts }: HeaderBeritaProps) {
             "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=1000&auto=format&fit=crop"
           )}
           alt={featured.title}
+          onError={(e) => { e.currentTarget.style.display = "none" }}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         {/* Gradient Overlay */}

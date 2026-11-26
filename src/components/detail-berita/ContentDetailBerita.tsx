@@ -1,4 +1,6 @@
 import React from 'react';
+import { User } from 'lucide-react';
+import { InstagramIcon, FacebookIcon, TwitterXIcon } from '../common/SocialIcons';
 import type { BlogPost } from '../../types/cms';
 
 interface ContentDetailBeritaProps {
@@ -107,7 +109,7 @@ export default function ContentDetailBerita({ post, allPosts = [] }: ContentDeta
             title="Bagikan ke Instagram / Salin Tautan"
             className="w-[30px] h-[30px] rounded-full bg-[#0CAD31] flex items-center justify-center text-white hover:bg-green-700 transition-colors cursor-pointer"
           >
-            <i className="fa-brands fa-instagram text-[14px]"></i>
+            <InstagramIcon size={14} />
           </button>
           <button
             type="button"
@@ -115,7 +117,7 @@ export default function ContentDetailBerita({ post, allPosts = [] }: ContentDeta
             title="Bagikan ke Facebook"
             className="w-[30px] h-[30px] rounded-full bg-[#0CAD31] flex items-center justify-center text-white hover:bg-green-700 transition-colors cursor-pointer"
           >
-            <i className="fa-brands fa-facebook-f text-[14px]"></i>
+            <FacebookIcon size={14} />
           </button>
           <button
             type="button"
@@ -123,14 +125,14 @@ export default function ContentDetailBerita({ post, allPosts = [] }: ContentDeta
             title="Bagikan ke X / Twitter"
             className="w-[30px] h-[30px] rounded-full bg-[#0CAD31] flex items-center justify-center text-white hover:bg-green-700 transition-colors cursor-pointer"
           >
-            <i className="fa-brands fa-x-twitter text-[14px]"></i>
+            <TwitterXIcon size={14} />
           </button>
         </div>
 
         <h3 className="text-[14px] font-bold text-black mb-[15px]">Written by</h3>
         <div className="flex items-center gap-[15px] mb-[15px]">
           <div className="w-[40px] h-[40px] rounded-full bg-emerald-100 text-[#0CAD31] flex items-center justify-center shrink-0">
-            <i className="fa-solid fa-user text-[18px]"></i>
+            <User size={18} />
           </div>
           <div className="flex flex-col">
             <span className="text-[14px] font-bold text-black">Admin</span>

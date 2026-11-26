@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { User } from "lucide-react"
 import type { FeaturePage } from "../../types/cms"
 import { sanitizeHtml } from "../../lib/sanitize"
 
@@ -72,7 +73,7 @@ export default function FeatureDetailBody({
           <h3 className="text-[14px] font-bold text-black mb-[15px]">Written by</h3>
           <div className="flex items-center gap-[15px] mb-[15px]">
             <div className="w-[40px] h-[40px] rounded-full bg-emerald-100 text-[#0CAD31] flex items-center justify-center shrink-0">
-              <i className="fa-solid fa-user text-[18px]"></i>
+              <User size={18} />
             </div>
             <div className="flex flex-col">
               <span className="text-[14px] font-bold text-black">

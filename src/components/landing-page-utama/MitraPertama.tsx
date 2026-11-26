@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { pb } from "../../lib/pocketbase";
 import type { SiteSettings } from "../../types/cms";
 
@@ -61,7 +62,7 @@ export default function MitraPertama({ siteSettings: propSettings }: MitraPertam
               className="inline-flex items-center justify-center gap-3 bg-white text-[#0CAD31] font-bold px-8 py-4 rounded-[100px] hover:bg-emerald-50 transition-all duration-300 shadow-xl hover:-translate-y-1 hover:shadow-2xl active:scale-95 text-[16px] w-full sm:w-auto"
             >
               Gabung sebagai Mitra Awal
-              <i className="fa-solid fa-arrow-right"></i>
+              <ArrowRight size={16} />
             </Link>
           </div>
           

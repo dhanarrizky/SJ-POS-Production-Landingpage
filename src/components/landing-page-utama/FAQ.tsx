@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { ChevronDown } from "lucide-react"
 import { pb } from "../../lib/pocketbase"
 import type { SiteSettings, FAQItem } from "../../types/cms"
 
@@ -96,11 +97,12 @@ export default function FAQ({ siteSettings: propSettings }: FAQProps = {}) {
                   <span className="text-[16px] font-semibold text-black pr-4">
                     {faq.question}
                   </span>
-                  <i 
-                    className={`fa-solid fa-chevron-down text-black transition-transform duration-300 ${
+                  <ChevronDown 
+                    size={18}
+                    className={`text-black transition-transform duration-300 ${
                       openIndex === index ? "rotate-180" : ""
                     }`}
-                  ></i>
+                  />
                 </button>
                 
                 {/* Answer / Accordion Content */}

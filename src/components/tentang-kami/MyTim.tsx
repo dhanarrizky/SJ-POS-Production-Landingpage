@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from "react";
+import { User, ChevronLeft, ChevronRight } from "lucide-react";
+import { InstagramIcon, TikTokIcon, LinkedInIcon, GitHubIcon } from "../common/SocialIcons";
 import type { SiteSettings, TeamMemberItem, TeamStatItem } from "../../types/cms";
 
 // Default Images
@@ -228,7 +230,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
                       className="text-black hover:text-[#0CAD31] text-lg flex items-center justify-center transition-colors"
                       title="Instagram"
                     >
-                      <i className="fa-brands fa-instagram"></i>
+                      <InstagramIcon size={18} />
                     </a>
                     <a
                       href={socials.tiktok || "#"}
@@ -237,7 +239,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
                       className="text-black hover:text-[#0CAD31] text-lg flex items-center justify-center transition-colors"
                       title="TikTok"
                     >
-                      <i className="fa-brands fa-tiktok"></i>
+                      <TikTokIcon size={18} />
                     </a>
                     <a
                       href={socials.linkedin || "#"}
@@ -246,7 +248,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
                       className="text-black hover:text-[#0CAD31] text-lg flex items-center justify-center transition-colors"
                       title="LinkedIn"
                     >
-                      <i className="fa-brands fa-linkedin-in"></i>
+                      <LinkedInIcon size={18} />
                     </a>
                     <a
                       href={socials.github || "#"}
@@ -255,7 +257,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
                       className="text-black hover:text-[#0CAD31] text-lg flex items-center justify-center transition-colors"
                       title="GitHub"
                     >
-                      <i className="fa-brands fa-github"></i>
+                      <GitHubIcon size={18} />
                     </a>
                   </div>
                 )}
@@ -294,7 +296,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
                     }`}
                   >
                     <div className="w-24 h-24 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center text-white text-4xl shadow-md">
-                      <i className="fa-solid fa-user"></i>
+                      <User size={40} />
                     </div>
                   </div>
                 )}
@@ -315,7 +317,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
             }`}
             aria-label="Scroll Team Left"
           >
-            <i className="fa-solid fa-chevron-left"></i>
+            <ChevronLeft size={16} />
           </button>
           <button
             onClick={scrollTeamRight}
@@ -327,7 +329,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
             }`}
             aria-label="Scroll Team Right"
           >
-            <i className="fa-solid fa-chevron-right"></i>
+            <ChevronRight size={16} />
           </button>
         </div>
       </div>
@@ -365,7 +367,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
               }`}
               aria-label="Scroll Stats Left"
             >
-              <i className="fa-solid fa-chevron-left"></i>
+              <ChevronLeft size={16} />
             </button>
             <button
               onClick={scrollStatsRight}
@@ -377,7 +379,7 @@ export default function MyTim({ siteSettings }: MyTimProps) {
               }`}
               aria-label="Scroll Stats Right"
             >
-              <i className="fa-solid fa-chevron-right"></i>
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>

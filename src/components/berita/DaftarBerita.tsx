@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Search, ArrowRight, FolderOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { pb } from "../../lib/pocketbase";
 import { mediaUrl } from "../../lib/media";
 import type { BlogPost } from "../../types/cms";
@@ -161,7 +162,7 @@ export default function DaftarBerita({ posts: propPosts }: DaftarBeritaProps) {
 
           {/* Search */}
           <div className="relative w-full lg:w-[356px] h-[48px] shrink-0">
-            <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-black text-[14px]"></i>
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-black" size={16} />
             <input
               type="text"
               placeholder="Cari Blog"
@@ -202,14 +203,14 @@ export default function DaftarBerita({ posts: propPosts }: DaftarBeritaProps) {
                       {news.date}
                     </p>
                     <span className="text-[#0CAD31] text-[12px] font-bold flex items-center gap-2 group-hover:underline">
-                      Baca Artikel <i className="fa-solid fa-arrow-right"></i>
+                      Baca Artikel <ArrowRight size={14} />
                     </span>
                   </div>
                 </Link>
               ))
             ) : (
               <div className="w-full flex flex-col items-center justify-center py-[50px] text-center">
-                <i className="fa-regular fa-folder-open text-[60px] text-gray-300 mb-[20px]"></i>
+                <FolderOpen className="text-gray-300 mb-[20px]" size={60} strokeWidth={1.5} />
                 <h3 className="text-[20px] font-bold text-black mb-[10px]">
                   Berita tidak ditemukan
                 </h3>
@@ -223,7 +224,7 @@ export default function DaftarBerita({ posts: propPosts }: DaftarBeritaProps) {
             {filteredNews.length > 0 && (
               <div className="flex justify-center items-center gap-3 mt-[10px] mb-[30px] xl:mb-0">
                 <button className="w-8 h-8 flex items-center justify-center text-[#0CAD31] hover:bg-[#0CAD31] hover:text-white rounded-[5px] transition-all duration-300 active:scale-90">
-                  <i className="fa-solid fa-chevron-left"></i>
+                  <ChevronLeft size={16} />
                 </button>
                 <button className="w-8 h-8 flex items-center justify-center text-white bg-[#0CAD31] rounded-[5px] font-bold text-[14px] transition-all duration-300 active:scale-90 cursor-default">
                   1
@@ -245,7 +246,7 @@ export default function DaftarBerita({ posts: propPosts }: DaftarBeritaProps) {
                   100
                 </button>
                 <button className="w-8 h-8 flex items-center justify-center text-[#0CAD31] hover:bg-[#0CAD31] hover:text-white rounded-[5px] transition-all duration-300 active:scale-90">
-                  <i className="fa-solid fa-chevron-right"></i>
+                  <ChevronRight size={16} />
                 </button>
               </div>
             )}
