@@ -216,6 +216,7 @@ routerUse((next) => {
                 "font-src 'self' https://fonts.gstatic.com data:; " +
                 "img-src 'self' data: https:; " +
                 "connect-src 'self' https://www.google-analytics.com; " +
+                "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; " +
                 "frame-ancestors 'none';",
             )
 
