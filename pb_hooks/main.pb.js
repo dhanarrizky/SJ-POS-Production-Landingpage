@@ -66,36 +66,8 @@ routerAdd("POST", "/api/track", (c) => {
   const browser = rawBrowser.substring(0, 50)
   const os = rawOs.substring(0, 50)
 
-  // Field analitik tambahan (dibatasi panjang & karakternya)
-  const referrer = String(data.referrer || "").substring(0, 255)
-  const rawDevice = String(data.device || "")
-  const device = ["mobile", "tablet", "desktop"].indexOf(rawDevice) >= 0
-    ? rawDevice
-    : "desktop"
-  const idPattern = /[^a-zA-Z0-9-]/g
-  const visitorId = String(data.visitor_id || "")
-    .replace(idPattern, "")
-    .substring(0, 64)
-  const sessionId = String(data.session_id || "")
-    .replace(idPattern, "")
-    .substring(0, 64)
-
   // Membaca IP dari request header/connection server-side secara akurat
   const ip = c.realIP() || "Unknown"
-
-  // Geo dari header reverse proxy/CDN bila tersedia (mis. Cloudflare).
-  // Tanpa header tersebut nilainya tetap "Unknown".
-  const readHeader = (name) => {
-    try {
-      return String(c.request().header.get(name) || "").substring(0, 100)
-    } catch (e) {
-      return ""
-    }
-  }
-  const country =
-    readHeader("CF-IPCountry") || readHeader("X-Vercel-IP-Country") || "Unknown"
-  const region = readHeader("CF-Region") || "Unknown"
-  const city = readHeader("CF-IPCity") || "Unknown"
 
   try {
     const collection = $app.dao().findCollectionByNameOrId("page_views")
@@ -103,15 +75,11 @@ routerAdd("POST", "/api/track", (c) => {
     record.set("path", path)
     record.set("user_agent", userAgent)
     record.set("ip", ip)
-    record.set("country", country)
-    record.set("region", region)
-    record.set("city", city)
+    record.set("country", "Unknown") // server-side IP tracking default
+    record.set("region", "Unknown")
+    record.set("city", "Unknown")
     record.set("browser", browser)
     record.set("os", os)
-    record.set("referrer", referrer)
-    record.set("device", device)
-    record.set("visitor_id", visitorId)
-    record.set("session_id", sessionId)
 
     $app.dao().saveRecord(record)
   } catch (e) {
@@ -211,12 +179,11 @@ routerUse((next) => {
             .set(
               "Content-Security-Policy",
               "default-src 'self'; " +
-                "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; " +
+                "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; " +
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
                 "font-src 'self' https://fonts.gstatic.com data:; " +
                 "img-src 'self' data: https:; " +
-                "connect-src 'self' https://www.google-analytics.com https://cloudflareinsights.com; " +
-                "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; " +
+                "connect-src 'self' https://www.google-analytics.com; " +
                 "frame-ancestors 'none';",
             )
 

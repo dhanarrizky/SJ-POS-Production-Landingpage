@@ -16,13 +16,6 @@ interface SEOProps {
   twitterImage?: string
 }
 
-export const SITE_NAME = "Spontan Jualan"
-
-/** Format judul halaman: "Spontan Jualan - {nama halaman}" */
-export function pageTitle(name?: string) {
-  return name ? `${SITE_NAME} - ${name}` : SITE_NAME
-}
-
 export function useSEO({
   title,
   description,

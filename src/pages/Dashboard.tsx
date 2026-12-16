@@ -9,55 +9,16 @@ import {
   Activity,
   Calendar,
 } from "lucide-react"
-import { pageTitle, useSEO } from "../hooks/useSEO"
+import { useSEO } from "../hooks/useSEO"
 import DashboardLogin from "../components/dashboard/DashboardLogin"
 import DashboardHeader from "../components/dashboard/DashboardHeader"
-import LayoutCMS from "../components/dashboard/layout"
-import LandingPageUtamaCMS from "../components/dashboard/landing-page-utama"
-import TentangKamiCMS from "../components/dashboard/tentang-kami"
-import BeritaCMS from "../components/dashboard/berita"
-import DetailProdukCMS from "../components/dashboard/detail-produk"
-import DashboardTrafficTab, {
-  type RangeDays,
-} from "../components/dashboard/DashboardTrafficTab"
-import { pbDateFilter } from "../components/dashboard/trafficStats"
+import DashboardTrafficTab from "../components/dashboard/DashboardTrafficTab"
 import DashboardFeedbackTab from "../components/dashboard/DashboardFeedbackTab"
 import DashboardGeoTab from "../components/dashboard/DashboardGeoTab"
 import DashboardSystemsTab from "../components/dashboard/DashboardSystemsTab"
-import DashboardContentTab from "../components/dashboard/DashboardContentTab"
-import CollectionManager from "../components/dashboard/CollectionManager"
-import SiteSettingsTab from "../components/dashboard/SiteSettingsTab"
-import {
-  faqConfig,
-  highlightsConfig,
-  legalConfig,
-  pricingConfig,
-  productsConfig,
-  testimonialsConfig,
-  videosConfig,
-} from "../components/dashboard/contentConfigs"
-import type { Suggestion, PageView, SiteSettings } from "../types/cms"
+import type { Suggestion, PageView } from "../types/cms"
 
-type TabKey =
-  | "traffic"
-  | "feedback"
-  | "geo"
-  | "systems"
-  | "layout"
-  | "landing_page_utama"
-  | "tentang_kami"
-  | "berita"
-  | "detail_produk"
-  | "content"
-  | "site"
-  | "products"
-  | "pricing"
-  | "testimonials"
-  | "faqs"
-  | "blog"
-  | "videos"
-  | "highlights"
-  | "legal"
+type TabKey = "traffic" | "feedback" | "geo" | "systems"
 
 interface VisitorAnalytics {
   harian: number
@@ -69,28 +30,14 @@ interface VisitorAnalytics {
 
 const TABS = [
   { key: "traffic" as TabKey, label: "📊 Grafik & Trafik", icon: Activity },
-  { key: "layout" as TabKey, label: "🎨 General (Navbar/Footer)", icon: Monitor },
-  { key: "landing_page_utama" as TabKey, label: "🏠 Landing Page Utama", icon: Monitor },
-  { key: "tentang_kami" as TabKey, label: "👥 Tentang Kami", icon: Users },
-  { key: "berita" as TabKey, label: "📰 Berita", icon: Monitor },
-  { key: "detail_produk" as TabKey, label: "📄 Detail Produk", icon: Monitor },
-  { key: "highlights" as TabKey, label: "⭐ Sorotan Produk", icon: Monitor },
-  { key: "content" as TabKey, label: "📝 Konten Fitur", icon: Monitor },
-  { key: "legal" as TabKey, label: "⚖️ Legal", icon: Monitor },
   { key: "feedback" as TabKey, label: "✉️ Saran", icon: MessageSquare },
   { key: "geo" as TabKey, label: "🌍 Geografis & Lokasi", icon: Globe },
   { key: "systems" as TabKey, label: "💻 Browser & OS", icon: Monitor },
-  { key: "site" as TabKey, label: "⚙️ Pengaturan Situs", icon: Monitor },
-  { key: "products" as TabKey, label: "📦 Produk", icon: Monitor },
-  { key: "pricing" as TabKey, label: "💰 Paket Harga", icon: Monitor },
-  { key: "testimonials" as TabKey, label: "💬 Testimoni", icon: Monitor },
-  { key: "faqs" as TabKey, label: "❓ FAQ", icon: Monitor },
-  { key: "videos" as TabKey, label: "🎬 Video", icon: Monitor },
 ]
 
 export default function Dashboard() {
   useSEO({
-    title: pageTitle("Dashboard Admin"),
+    title: "Dashboard Admin | SpontanJualan",
     description: "Halaman khusus admin dan pengelola SpontanJualan.",
     robots: "noindex, nofollow",
   })
@@ -111,8 +58,6 @@ export default function Dashboard() {
   const [pageViews, setPageViews] = useState<PageView[]>([])
   const [loadingData, setLoadingData] = useState(false)
   const [activeTab, setActiveTab] = useState<TabKey>("traffic")
-  const [rangeDays, setRangeDays] = useState<RangeDays>(30)
-  const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null)
 
   // Restore admin session securely
   useEffect(() => {
@@ -123,7 +68,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (auth) loadDashboardData()
-  }, [auth, rangeDays])
+  }, [auth])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -147,22 +92,19 @@ export default function Dashboard() {
   const loadDashboardData = async () => {
     setLoadingData(true)
     try {
-      const [analyticsList, suggestionsList, pageViewsList, siteSettingsRecord] = await Promise.all(
+      const [analyticsList, suggestionsList, pageViewsList] = await Promise.all(
         [
           pb.collection("visitor_analytics").getFullList(),
           pb.collection("suggestions").getFullList({ sort: "-created" }),
-          pb.collection("page_views").getFullList({
-            sort: "-created",
-            filter: `created >= "${pbDateFilter(rangeDays)}"`,
-          }),
-          pb.collection("site_settings").getFirstListItem("", { sort: "-updated", requestKey: null }).catch(() => null)
+          pb
+            .collection("page_views")
+            .getFullList({ sort: "-created", limit: 200 }),
         ],
       )
       if (analyticsList.length > 0)
         setAnalytics(analyticsList[0] as unknown as VisitorAnalytics)
       setSuggestions(suggestionsList as unknown as Suggestion[])
       setPageViews(pageViewsList as unknown as PageView[])
-      if (siteSettingsRecord) setSiteSettings(siteSettingsRecord as unknown as SiteSettings)
     } catch (err) {
       console.error("Gagal memuat data dashboard:", err)
     } finally {
@@ -317,7 +259,6 @@ export default function Dashboard() {
         loadingData={loadingData}
         onRefresh={loadDashboardData}
         onLogout={handleLogout}
-        siteSettings={siteSettings}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
@@ -345,15 +286,16 @@ export default function Dashboard() {
         </div>
 
         {/* Tab switcher */}
-        <div className="flex flex-wrap border-b border-white/8 gap-1 p-1 bg-white/5 rounded-xl max-w-full w-fit">
+        <div className="flex border-b border-white/8 gap-1 p-1 bg-white/5 rounded-xl w-fit">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => setActiveTab(t.key)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === t.key
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTab === t.key
                   ? "bg-brand text-white shadow-emerald-lg"
                   : "text-slate-400 hover:text-white hover:bg-white/5"
-                }`}
+              }`}
             >
               {t.key === "feedback"
                 ? `✉️ Saran (${suggestions.length})`
@@ -365,9 +307,8 @@ export default function Dashboard() {
         {/* Tab panels */}
         {activeTab === "traffic" && (
           <DashboardTrafficTab
+            analytics={analytics}
             pageViews={pageViews}
-            days={rangeDays}
-            onChangeDays={setRangeDays}
             onDeleteAllPageViews={handleDeleteAllPageViews}
           />
         )}
@@ -383,24 +324,6 @@ export default function Dashboard() {
         {activeTab === "systems" && (
           <DashboardSystemsTab browsers={sysBrowsers} os={sysOS} />
         )}
-        {activeTab === "layout" && <LayoutCMS />}
-        {activeTab === "content" && <DashboardContentTab />}
-        {activeTab === "site" && <SiteSettingsTab />}
-        {activeTab === "landing_page_utama" && <LandingPageUtamaCMS />}
-        {activeTab === "tentang_kami" && <TentangKamiCMS />}
-        {activeTab === "berita" && <BeritaCMS />}
-        {activeTab === "detail_produk" && <DetailProdukCMS />}
-        {activeTab === "products" && <CollectionManager {...productsConfig} />}
-        {activeTab === "pricing" && <CollectionManager {...pricingConfig} />}
-        {activeTab === "testimonials" && (
-          <CollectionManager {...testimonialsConfig} />
-        )}
-        {activeTab === "faqs" && <CollectionManager {...faqConfig} />}
-        {activeTab === "videos" && <CollectionManager {...videosConfig} />}
-        {activeTab === "highlights" && (
-          <CollectionManager {...highlightsConfig} />
-        )}
-        {activeTab === "legal" && <CollectionManager {...legalConfig} />}
       </main>
 
       {/* Footer bar */}
