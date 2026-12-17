@@ -1,5 +1,7 @@
 import { Lock, ArrowLeft } from "lucide-react"
-import logoUrl from "../../assets/logo.png"
+import logoUrl from "../../assets/logo.webp"
+import { useSiteSettings } from "../../lib/cmsCache"
+import { resolveSiteLogo } from "../../lib/media"
 
 interface DashboardLoginProps {
   email: string
@@ -20,8 +22,16 @@ export default function DashboardLogin({
   loggingIn,
   onLogin,
 }: DashboardLoginProps) {
+  const { settings: siteSettings } = useSiteSettings()
+
+  const logoImage = resolveSiteLogo(siteSettings, logoUrl)
+  const brandName = siteSettings?.site_name || "SpontanJualan"
+
   return (
     <div className="min-h-screen bg-[#0a1628] flex items-center justify-center relative overflow-hidden font-sans">
+      <a href="#main-content" className="skip-link">
+        Lewati ke konten utama
+      </a>
       {/* Decorative Grid Mesh */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -33,16 +43,18 @@ export default function DashboardLogin({
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand/5 blur-[120px]" />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/5 blur-[120px]" />
 
-      <div className="w-full max-w-md p-6 relative z-10 animate-float-a">
+      <main id="main-content" tabIndex={-1} className="w-full max-w-md p-6 relative z-10 animate-float-a">
         {/* Logo brand */}
         <div className="flex flex-col items-center mb-8">
           <img
-            src={logoUrl}
-            alt="Spontan Jualan Logo"
+            src={logoImage}
+            alt={`${brandName} Logo`}
+            width={56}
+            height={56}
             className="w-14 h-14 object-contain mb-4 animate-float-s"
           />
           <h1 className="text-white text-2xl font-black tracking-tight">
-            Admin SpontanJualan
+            Admin {brandName}
           </h1>
           <p className="text-slate-400 text-xs mt-1">
             Gunakan kredensial pengelola untuk masuk ke dashboard
@@ -53,30 +65,32 @@ export default function DashboardLogin({
         <div className="glass rounded-[32px] p-8 border border-white/10 shadow-screen">
           <form onSubmit={onLogin} className="space-y-5">
             <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+              <label htmlFor="login-email" className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
                 Email Admin
               </label>
               <input
+                id="login-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@spontanjualan.com"
                 required
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-brand/40 focus:bg-white/8 transition-all"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 text-sm focus-visible:border-brand/40 focus:bg-white/8 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
+              <label htmlFor="login-password" className="block text-slate-300 text-xs font-semibold uppercase tracking-wider mb-2">
                 Password
               </label>
               <input
+                id="login-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-brand/40 focus:bg-white/8 transition-all"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 text-sm focus-visible:border-brand/40 focus:bg-white/8 transition-all"
               />
             </div>
 
@@ -113,7 +127,7 @@ export default function DashboardLogin({
             <ArrowLeft size={12} /> Kembali ke Landing Page
           </a>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
